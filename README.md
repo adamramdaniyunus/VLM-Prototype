@@ -1,4 +1,4 @@
-# prot-vlm — Vision Encoder (CLIP + Qwen + Projector)
+# VLM-Prototype — Vision Encoder (CLIP + Qwen + Projector)
 
 A small vision-language experiment: a CLIP image encoder is connected to a
 Qwen language model through a trainable **projector** layer that maps CLIP's
