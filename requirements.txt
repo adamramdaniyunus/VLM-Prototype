@@ -1,0 +1,7 @@
+torch
+torchvision
+transformers
+pillow
+tqdm
+# accelerate is only needed on CUDA (device_map="auto")
+accelerate

@@ -1,0 +1,23 @@
+# --- Large files: models & datasets (do NOT push to GitHub) ---
+model_checkpoints/
+Datasets/
+*.pth
+*.pt
+*.bin
+*.safetensors
+
+# Generated data
+train_data.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/
