@@ -18,11 +18,14 @@ def cmd_load(_args):
 
 
 def cmd_test(args):
-    from infer import test_projector
+    from infer import test_projector, test_folder
 
     models = load_models()
-    result = test_projector(args.image, models)
-    print("Prediction:", result)
+    if args.dir:
+        test_folder(args.dir, models)
+    else:
+        result = test_projector(args.image, models)
+        print("Prediction:", result)
 
 
 def cmd_train(args):
@@ -62,8 +65,10 @@ def main():
 
     sub.add_parser("load", help="Load models only (check everything is ready)")
 
-    p_test = sub.add_parser("test", help="Predict the class of a single image")
-    p_test.add_argument("--image", required=True, help="Image path (relative to BASE_IMAGE_PATH or absolute)")
+    p_test = sub.add_parser("test", help="Predict the class of an image or a whole folder")
+    g_test = p_test.add_mutually_exclusive_group(required=True)
+    g_test.add_argument("--image", help="Path to a single image")
+    g_test.add_argument("--dir", help="Folder of images (scanned recursively; subfolders = labels)")
 
     p_train = sub.add_parser("train", help="Retrain the projector")
     p_train.add_argument("--data", default=None,
